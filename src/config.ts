@@ -10,6 +10,8 @@ export const ASSETS = {
   birthdayPhoto: '',
   backgroundMusic: '',
   giftOpenSound: '',
+  bouquet: '/BOUQUET.png',
+  memoryPhotos: ['/B1.jpeg', '/B2.jpeg', '/B3.jpeg', '/B4.jpeg', '/B5.jpeg', '/B6.jpeg', '/B7.png'],
 };
 
 export const LETTER = {
