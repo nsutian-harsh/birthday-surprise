@@ -234,57 +234,120 @@
   line-height: 1.5;
 }
 
-.memory-gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
-  margin: 0 auto 24px;
+.memory-scroll-note {
+  margin: -8px 0 20px;
+  color: #a15f36;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.memory-gallery img {
+.memory-cards {
+  display: grid;
+  gap: 28px;
+  margin: 0 auto 34px;
+}
+
+.memory-card {
+  margin: 0;
+  padding: 10px 10px 14px;
+  border: 1px solid rgba(161, 95, 54, 0.2);
+  background: rgba(255, 253, 247, 0.72);
+  box-shadow: 0 8px 20px rgba(72, 39, 19, 0.13);
+  transform: rotate(-0.6deg);
+}
+
+.memory-card:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+.memory-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 0.76;
-  object-fit: cover;
-  border: 4px solid #fffdf7;
-  border-radius: 4px;
-  box-shadow: 0 5px 12px rgba(72, 39, 19, 0.16);
+  height: auto;
 }
 
-.memory-gallery img:nth-child(2n) {
-  transform: translateY(8px) rotate(2deg);
-}
-
-.memory-gallery img:nth-child(3n) {
-  transform: translateY(-4px) rotate(-2deg);
-}
-
-.memory-letter {
-  margin: 10px 0 22px;
-  padding: 18px 20px;
-  border: 1px solid rgba(161, 95, 54, 0.25);
-  background: rgba(255, 253, 247, 0.62);
-  color: #68452f;
-  font-family: 'Playfair Display', Georgia, serif;
-  text-align: left;
-}
-
-.memory-letter-label {
+.memory-card figcaption {
+  margin-top: 10px;
   color: #a15f36;
-  font-family: 'Inter', system-ui, sans-serif;
   font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.memory-letter p:not(.memory-letter-label):not(.memory-letter-signoff) {
-  margin: 12px 0 0;
+.surprise-card {
+  display: grid;
+  width: 100%;
+  min-height: 260px;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 32px 24px;
+  border: 1px solid rgba(161, 95, 54, 0.4);
+  border-radius: 4px;
+  background: linear-gradient(145deg, #fffdf7, #ead1a6);
+  color: #4b2718;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(72, 39, 19, 0.2), inset 0 0 0 7px rgba(255, 253, 247, 0.7);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.surprise-card:hover,
+.surprise-card:focus-visible {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 16px 32px rgba(72, 39, 19, 0.25), inset 0 0 0 7px rgba(255, 253, 247, 0.7);
+}
+
+.surprise-card:focus-visible {
+  outline: 2px solid #8a3f2d;
+  outline-offset: 4px;
+}
+
+.surprise-card.is-open {
+  cursor: default;
+  transform: none;
+  background: #fffdf7;
+}
+
+.surprise-card-seal {
+  padding: 6px 12px;
+  border: 1px solid rgba(138, 63, 45, 0.45);
+  border-radius: 999px;
+  color: #8a3f2d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.surprise-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.surprise-card-prompt,
+.surprise-card-message {
+  max-width: 420px;
+  color: #68452f;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
   line-height: 1.55;
 }
 
-.memory-letter-signoff {
-  margin: 18px 0 0;
-  font-style: italic;
-  text-align: right;
+.surprise-card-message {
+  min-height: 56px;
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  background: #8a3f2d;
+  animation: typing-blink 0.8s steps(2, jump-none) infinite;
 }
 
 .gift-continue {
@@ -317,6 +380,11 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes typing-blink {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
 @media (max-width: 700px) {
   .gift-introduction { top: 6%; }
   .gift-subtitle { font-size: 12px; }
@@ -326,6 +394,6 @@
   .gift-hint { bottom: 4%; width: 100%; }
   .gift-reveal-backdrop { padding: 14px; }
   .gift-reveal { max-height: 92vh; padding: 32px 16px 24px; }
-  .memory-gallery { gap: 6px; }
-  .memory-gallery img { border-width: 3px; }
+  .memory-cards { gap: 20px; }
+  .memory-card { padding: 7px 7px 11px; }
 }

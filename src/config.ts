@@ -11,8 +11,10 @@ export const ASSETS = {
   backgroundMusic: '',
   giftOpenSound: '',
   bouquet: '/BOUQUET.png',
-  memoryPhotos: ['/B1.jpeg', '/B2.jpeg', '/B3.jpeg', '/B4.jpeg', '/B5.jpeg', '/B6.jpeg', '/B7.png'],
+  memoryPhotos: ['/1.png', '/2.png', '/3.png', '/4.png'],
 };
+
+export const SURPRISE_MESSAGE = 'I have one last little surprise for you. See you tonight, at the rooftop.';
 
 export const LETTER = {
   recipient: 'Your Name Here',

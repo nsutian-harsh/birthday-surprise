@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ASSETS, LETTER } from '@/config';
+import { useEffect, useState } from 'react';
+import { ASSETS, SURPRISE_MESSAGE } from '@/config';
 import type { SceneProps } from './types';
 import './GiftCollectionScene.css';
 
@@ -7,8 +7,32 @@ type GiftContent = 'bouquet' | 'memories' | null;
 
 export default function GiftCollectionScene({ onNext }: SceneProps) {
   const [openedGift, setOpenedGift] = useState<GiftContent>(null);
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
+  const [typedMessage, setTypedMessage] = useState('');
 
-  const closeGift = () => setOpenedGift(null);
+  useEffect(() => {
+    if (!surpriseOpen) {
+      setTypedMessage('');
+      return undefined;
+    }
+
+    let characterIndex = 0;
+    const timer = window.setInterval(() => {
+      characterIndex += 1;
+      setTypedMessage(SURPRISE_MESSAGE.slice(0, characterIndex));
+
+      if (characterIndex >= SURPRISE_MESSAGE.length) {
+        window.clearInterval(timer);
+      }
+    }, 42);
+
+    return () => window.clearInterval(timer);
+  }, [surpriseOpen]);
+
+  const closeGift = () => {
+    setOpenedGift(null);
+    setSurpriseOpen(false);
+  };
 
   return (
     <div className="gift-collection-scene" style={{ backgroundImage: `url(${ASSETS.livingRoomBackground})` }}>
@@ -32,7 +56,10 @@ export default function GiftCollectionScene({ onNext }: SceneProps) {
           type="button"
           className="gift-target gift-target-memories"
           aria-label="Open the memories gift"
-          onClick={() => setOpenedGift('memories')}
+          onClick={() => {
+            setSurpriseOpen(false);
+            setOpenedGift('memories');
+          }}
         >
           <span className="gift-target-label">Open me</span>
         </button>
@@ -66,24 +93,42 @@ export default function GiftCollectionScene({ onNext }: SceneProps) {
               <>
                 <p className="gift-reveal-kicker">A box full of memories</p>
                 <h2 id="gift-reveal-title">Pictures and little letters</h2>
-                <div className="memory-gallery">
+                <p className="memory-scroll-note">Slide down to open each card</p>
+                <div className="memory-cards">
                   {ASSETS.memoryPhotos.map((photo, index) => (
-                    <img key={photo} src={photo} alt={`Memory ${index + 1}`} />
+                    <figure className="memory-card" key={photo}>
+                      <img src={photo} alt={`Picture card ${index + 1}`} />
+                      <figcaption>Card {index + 1} of {ASSETS.memoryPhotos.length}</figcaption>
+                    </figure>
                   ))}
                 </div>
-                <div className="memory-letter">
-                  <p className="memory-letter-label">A note from the heart</p>
-                  {LETTER.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                  <p className="memory-letter-signoff">{LETTER.sender}</p>
-                </div>
+                <button
+                  type="button"
+                  className={`surprise-card${surpriseOpen ? ' is-open' : ''}`}
+                  aria-expanded={surpriseOpen}
+                  onClick={() => setSurpriseOpen(true)}
+                >
+                  <span className="surprise-card-seal">{surpriseOpen ? 'Opened' : 'Open me'}</span>
+                  <span className="surprise-card-title">One last surprise</span>
+                  {surpriseOpen ? (
+                    <span className="surprise-card-message">{typedMessage}<span className="typing-caret" aria-hidden="true" /></span>
+                  ) : (
+                    <span className="surprise-card-prompt">There is one more thing waiting for you</span>
+                  )}
+                </button>
+                {surpriseOpen && (
+                  <button type="button" className="gift-continue" onClick={onNext}>
+                    Continue the surprise
+                  </button>
+                )}
               </>
             )}
 
-            <button type="button" className="gift-continue" onClick={onNext}>
-              Continue the surprise
-            </button>
+            {openedGift === 'bouquet' && (
+              <button type="button" className="gift-continue" onClick={onNext}>
+                Continue the surprise
+              </button>
+            )}
           </section>
         </div>
       )}
