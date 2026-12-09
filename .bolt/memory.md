@@ -3,42 +3,43 @@
 ## Product intent & audience
 
 - Personalised, cinematic birthday surprise website — a linear gift experience for one specific recipient (not a general-audience product).
-- Flow of interactive scenes: (1) intro video → (2) Christmas living-room gift collection → (3) birthday letter → (4) rooftop fireworks finale with message reveal.
-- Client will supply all real media (video, images, music, sound effects); explicit rule: never substitute random stock or generated assets — use clearly marked temporary placeholders until provided.
+- Flow of interactive scenes: (1) intro video → (2) Christmas living-room gift collection → (3) birthday letter → (4) rooftop fireworks finale with message + photo reveal.
+- Client supplies all real media; never substitute stock/generated assets — use marked placeholders and ask for filenames rather than inventing them.
+- Critical photo rule: the finale reveals the client's real photo (`public/B4.jpeg`, referenced as B4.png) — must be used as-is, never AI-replaced or have facial features altered.
 
 ## Brand personality & voice
 
 - Warm, intimate, cosy, celebratory — "cinematic surprise" tone rather than commercial/marketing.
-- Letter and card scenes call for elegant, heartfelt presentation.
+- Finale messages: "Look up at the sky…", "HAPPY BIRTHDAY [Name]", "Hope your day is as beautiful as you are. ❤️" — elegant, heartfelt copy.
 
 ## Visual design & UX direction
 
-- Plain CSS per scene (one stylesheet per scene component); no Tailwind despite template default.
-- GSAP planned for animations (added when needed); scene transitions are currently soft fades.
-- Scene aesthetics inferred from requirements:
-  - Intro: video fills screen without distortion, controls hidden, auto-advances on end.
-  - Gift collection: full-screen living-room background with real presents rendered in the image itself; only two gifts beneath the tree are interactive — invisible click hotspots aligned to them, each opening a reveal/keepsake panel. Other presents are non-clickable.
-  - Final: rooftop scene with fireworks animation.
-- Memory-gift reveal: four card images (`1.png`–`4.png`) arranged one below another in a vertical scroll sequence — user slides/scrolls down to read each card in order. Preceded the old seven-photo gallery, now removed.
-- Surprise card after the fourth card: user scrolls through all cards to reach it; it opens and reveals its message with a typing effect.
-- Responsive required, desktop and mobile priority.
-- Small navigation dots at bottom allow jumping between scenes (useful for testing).
+- Plain CSS per scene (one stylesheet per scene component); no Tailwind despite template default. GSAP for cinematic transitions/reveals.
+- Scenes 1–3 (unchanged): intro video (full-screen, hidden controls, auto-advance); living-room gift scene with exactly two invisible hotspot presents (one bouquet reveal, one keepsake panel with four vertical scroll cards `1.png`–`4.png` + surprise card with typing effect); letter scene wired to config text.
+- Final rooftop fireworks scene (specified in detail):
+  - Night rooftop: dark navy sky dominating the viewport, subtle floor, distant city skyline, atmospheric lighting; elegant, uncluttered, responsive.
+  - Calm intro with fading "Look up at the sky…" message, pause, then fireworks.
+  - Two sequences: (1) multi-launch varied fireworks (golden/champagne/pink/purple/warm white) leading to glowing "HAPPY BIRTHDAY [Name]" text reveal; (2) golden/white sequence revealing the photo in an illuminated frame / soft circular glow via GSAP fade + scale + float, sparkles around it, caption below. Photo keeps original aspect ratio and is never covered by particles/text.
+  - Final screen: photo, glowing message, ambient sparkles, "Replay the magic" button (restarts without reload).
+- Fireworks engine: `fireworks-js` on a dedicated full-screen canvas overlay, devicePixelRatio scaling, resize handling, pointer-events pass-through, reduced particles on mobile, full cleanup on scene exit.
+- Small navigation dots at bottom allow jumping between scenes.
+- Responsive required, desktop and mobile priority; controls accessible via mouse and touch.
 
 ## Decisions, constraints & rationale
 
-- Tech: Vite + React (TS), plain CSS, GSAP later. Per `.bolt/prompt`: no extra UI/icon packages unless necessary; lucide-react for icons; `@/` path alias for imports.
-- Architecture: reusable components; one component per scene in `src/scenes/` with a shared `types.ts` for scene props.
-- Central `src/config.ts` holds all asset references and letter text so client can swap media without code hunting.
-- Scene navigation is an ordered list in `App.tsx` with smooth fade transitions between scenes.
-- Gift scene rework (done): exactly two clickable presents under the tree — one reveals a bouquet, the other opens a keepsake panel. Hotspots are invisible, aligned to the background image's presents.
-- Keepsake panel content changed: original seven-photo gallery replaced by the four new picture-card images in a scrollable vertical sequence plus a surprise card with typing-effect text. Build passes.
-- Current build state: Scenes 1 (intro video) and 4 (letter layout, text from config) functional; gift scene reworked as above; fireworks scene remains a labelled placeholder with a "continue" button so flow works end-to-end.
+- Tech: Vite + React (TS), plain CSS, GSAP. Per `.bolt/prompt`: no extra UI/icon packages unless necessary; lucide-react for icons; `@/` path alias. Exceptions approved by client for this scene: `fireworks-js` (fireworks) and GSAP — not yet installed; add when asset filenames confirmed.
+- Architecture: reusable components; one component per scene in `src/scenes/` with shared `types.ts`. Fireworks scene must be modular: separate rooftop, fireworks, photo-reveal, and audio logic (components/hooks). Clean up listeners, timers, audio, animation instances.
+- Central `src/config.ts` holds asset references and letter text for easy client swaps.
+- Scene navigation is an ordered list in `App.tsx` with fade transitions; previous screens must not be modified.
+- Audio design (explicit client requirement): soft instrumental music before fireworks → fades out at first launch → music fully silent during fireworks (only launch/burst/sparkle SFX, synchronised, not overly overlapped) → gentle magical chime at photo reveal → sound toggle button. Handle autoplay restrictions (start after user interaction).
+- No prerecorded fireworks video; dynamic rendering only. No stock photos.
+- Build state: scenes 1, 2, 3 functional; fireworks scene was a placeholder — full implementation now specified.
 
 ## Open questions & assumptions
 
-- awaiting: intro video file, living-room background image, rooftop/fireworks assets, photos, music/SFX.
-- Whether the separate gift-opening and letter scenes remain distinct, or whether the two-hotspot keepsake panels have fully absorbed them — current implementation suggests the latter; confirm with client.
-- Whether the four card images replace the "photos" awaiting list entry (cards `1.png`–`4.png` are now integrated) — clarify if additional photos are still coming.
-- Fireworks implementation approach (GSAP/canvas vs CSS) undecided.
-- Hotspot positions are calibrated to the current background image; may need retuning when the client supplies the final background.
-- Typing-effect implementation (CSS/JS interval vs GSAP) chosen ad hoc; confirm consistency with other animation choices.
+- Awaiting filenames from client for: background music, firework launch sound, explosion sound, sparkle sound, reveal chime, and optional rooftop background image (otherwise rooftop built with CSS/canvas).
+- Awaiting: intro video file, living-room background image.
+- Photo file is `public/B4.jpeg` (client referenced B4.png) — proceed with the .jpeg.
+- Whether scenes 2/3 remain distinct or are absorbed by the keepsake hotspots — confirm with client.
+- Whether the four card images cover all "photos" or more are coming.
+- Hotspot positions calibrated to current background; may need retuning on final asset.
