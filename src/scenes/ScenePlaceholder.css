@@ -1,0 +1,67 @@
+.placeholder-scene {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.placeholder-card {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  border: 1.5px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  padding: 48px 32px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  color: #f4f1ea;
+}
+
+.placeholder-number {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.placeholder-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.placeholder-description {
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin: 0 0 28px;
+}
+
+.placeholder-button {
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #1c1a17;
+  background: #f4f1ea;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 32px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.placeholder-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.placeholder-note {
+  margin: 24px 0 0;
+  font-size: 12.5px;
+  opacity: 0.55;
+}

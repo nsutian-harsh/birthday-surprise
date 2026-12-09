@@ -1,0 +1,59 @@
+.letter-scene {
+  min-height: 100%;
+  background: linear-gradient(160deg, #efe7d8, #ddd0ba);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px 20px;
+}
+
+.letter-paper {
+  max-width: 560px;
+  width: 100%;
+  background: #fdfaf3;
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(60, 45, 20, 0.28);
+  padding: clamp(32px, 6vw, 56px);
+  color: #3a3327;
+}
+
+.letter-greeting {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.letter-paragraph {
+  font-size: 16.5px;
+  line-height: 1.7;
+  margin: 0 0 16px;
+}
+
+.letter-signature {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  margin: 28px 0 0;
+  text-align: right;
+}
+
+.letter-continue {
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #fdfaf3;
+  background: #6b5738;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 32px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.letter-continue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(60, 45, 20, 0.35);
+}
